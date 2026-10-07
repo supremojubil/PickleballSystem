@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pickleball Management System — Step 1
 
-## Getting Started
+Solution skeleton + multi-tenancy foundation + authentication (.NET 8, MySQL via Pomelo, JWT).
+The Blazor `PickleballSystem.Web` project is added in a later step.
 
-First, run the development server:
+## 1. Create the solution file
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+From this folder:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    dotnet new sln -n PickleballSystem
+    dotnet sln add src/PickleballSystem.Domain/PickleballSystem.Domain.csproj
+    dotnet sln add src/PickleballSystem.Application/PickleballSystem.Application.csproj
+    dotnet sln add src/PickleballSystem.Infrastructure/PickleballSystem.Infrastructure.csproj
+    dotnet sln add src/PickleballSystem.Api/PickleballSystem.Api.csproj
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 2. Configure secrets (never commit these)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+    cd src/PickleballSystem.Api
+    dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost;Port=3306;Database=pickleball_dev;User=YOUR_USER;Password=YOUR_PASSWORD"
+    dotnet user-secrets set "Jwt:SigningKey" "REPLACE-WITH-A-RANDOM-STRING-OF-AT-LEAST-32-CHARACTERS"
 
-## Learn More
+Optional first system administrator (created at startup if it does not exist):
 
-To learn more about Next.js, take a look at the following resources:
+    dotnet user-secrets set "SystemAdmin:Email" "admin@example.com"
+    dotnet user-secrets set "SystemAdmin:Password" "ChangeMe123"
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 3. Create the initial migration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+    dotnet tool install --global dotnet-ef --version 8.0.11
+    cd src/PickleballSystem.Api
+    dotnet ef migrations add InitialCreate --project ../PickleballSystem.Infrastructure --startup-project .
 
-## Deploy on Vercel
+In Development, `Database:ApplyMigrationsOnStartup` is true, so the database is created/updated
+when the API starts. In production, apply migrations as a deployment step instead.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 4. Run and test (Swagger opens at /swagger)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. POST /api/auth/register-organization  -> returns a token (owner of a new organization with a "Main Branch")
+2. Click "Authorize" in Swagger and paste the token
+3. GET /api/auth/me                      -> shows organization id, role and permissions
+4. POST /api/auth/login                  -> same result for an existing account
+5. Register a second organization and confirm the two get different organization ids
