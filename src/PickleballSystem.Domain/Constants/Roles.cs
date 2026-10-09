@@ -1,7 +1,6 @@
 namespace PickleballSystem.Domain.Constants;
 
-public static class Roles
-{
+public static class Roles {
     public const string SystemAdministrator = "SystemAdministrator";
     public const string OrganizationOwner = "OrganizationOwner";
     public const string Manager = "Manager";

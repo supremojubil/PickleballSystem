@@ -3,8 +3,7 @@ using PickleballSystem.Domain.Enums;
 
 namespace PickleballSystem.Application.Courts;
 
-public class CreateCourtRequest
-{
+public class CreateCourtRequest {
     [Required]
     public Guid BranchId { get; set; }
 
@@ -22,8 +21,7 @@ public class CreateCourtRequest
     public string? Notes { get; set; }
 }
 
-public class UpdateCourtRequest
-{
+public class UpdateCourtRequest {
     [Required]
     [StringLength(100, MinimumLength = 1)]
     public string Name { get; set; } = string.Empty;

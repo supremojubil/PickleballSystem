@@ -10,8 +10,7 @@ using PickleballSystem.Infrastructure.Identity;
 
 namespace PickleballSystem.Infrastructure.Persistence;
 
-public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>
-{
+public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, Guid> {
     private static readonly MethodInfo ApplyTenantFilterMethod = typeof(AppDbContext).GetMethod(
         nameof(ApplyTenantFilter),
         BindingFlags.NonPublic | BindingFlags.Instance)!;
@@ -19,8 +18,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
     private readonly ITenantContext _tenantContext;
 
     public AppDbContext(DbContextOptions<AppDbContext> options, ITenantContext tenantContext)
-        : base(options)
-    {
+        : base(options) {
         _tenantContext = tenantContext;
     }
 
@@ -29,6 +27,8 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
     public DbSet<Branch> Branches => Set<Branch>();
     public DbSet<Court> Courts => Set<Court>();
     public DbSet<BranchOperatingHours> OperatingHours => Set<BranchOperatingHours>();
+    public DbSet<CourtRate> CourtRates => Set<CourtRate>();
+    public DbSet<Holiday> Holidays => Set<Holiday>();
 
     // These two properties are read by the global query filters. EF evaluates them
     // per DbContext instance, so every request filters by its own organization.
@@ -36,14 +36,12 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
 
     private bool IsSystemAdministrator => _tenantContext.IsSystemAdministrator;
 
-    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
-    {
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder) {
         configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
         configurationBuilder.Properties<DateTime?>().HaveConversion<NullableUtcDateTimeConverter>();
     }
 
-    protected override void OnModelCreating(ModelBuilder builder)
-    {
+    protected override void OnModelCreating(ModelBuilder builder) {
         base.OnModelCreating(builder);
 
         builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
@@ -52,22 +50,19 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
         ApplyTenantFilters(builder);
     }
 
-    public override int SaveChanges(bool acceptAllChangesOnSuccess)
-    {
+    public override int SaveChanges(bool acceptAllChangesOnSuccess) {
         ApplyAuditAndTenantRules();
         return base.SaveChanges(acceptAllChangesOnSuccess);
     }
 
     public override Task<int> SaveChangesAsync(
         bool acceptAllChangesOnSuccess,
-        CancellationToken cancellationToken = default)
-    {
+        CancellationToken cancellationToken = default) {
         ApplyAuditAndTenantRules();
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
     }
 
-    private static void RenameIdentityTables(ModelBuilder builder)
-    {
+    private static void RenameIdentityTables(ModelBuilder builder) {
         builder.Entity<ApplicationUser>().ToTable("Users");
         builder.Entity<ApplicationRole>().ToTable("Roles");
         builder.Entity<IdentityUserRole<Guid>>().ToTable("UserRoles");
@@ -81,8 +76,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
     /// Applies the tenant filter to EVERY entity that inherits TenantEntity, so a new
     /// entity cannot accidentally forget it. Organization is filtered by its own Id.
     /// </summary>
-    private void ApplyTenantFilters(ModelBuilder builder)
-    {
+    private void ApplyTenantFilters(ModelBuilder builder) {
         builder.Entity<Organization>().HasQueryFilter(
             organization => IsSystemAdministrator || organization.Id == CurrentOrganizationId);
 
@@ -91,8 +85,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
             .Where(entityType => typeof(TenantEntity).IsAssignableFrom(entityType.ClrType))
             .ToList();
 
-        foreach (var entityType in tenantEntityTypes)
-        {
+        foreach (var entityType in tenantEntityTypes) {
             ApplyTenantFilterMethod
                 .MakeGenericMethod(entityType.ClrType)
                 .Invoke(this, new object[] { builder });
@@ -100,33 +93,27 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
     }
 
     private void ApplyTenantFilter<TEntity>(ModelBuilder builder)
-        where TEntity : TenantEntity
-    {
+        where TEntity : TenantEntity {
         builder.Entity<TEntity>().HasQueryFilter(
             entity => IsSystemAdministrator || entity.OrganizationId == CurrentOrganizationId);
     }
 
-    private void ApplyAuditAndTenantRules()
-    {
+    private void ApplyAuditAndTenantRules() {
         // Make sure modifications are detected before we inspect entity states.
         ChangeTracker.DetectChanges();
 
         var now = DateTime.UtcNow;
 
-        foreach (var entry in ChangeTracker.Entries<BaseEntity>())
-        {
-            if (entry.State == EntityState.Added)
-            {
+        foreach (var entry in ChangeTracker.Entries<BaseEntity>()) {
+            if (entry.State == EntityState.Added) {
                 entry.Entity.CreatedAtUtc = now;
             }
-            else if (entry.State == EntityState.Modified)
-            {
+            else if (entry.State == EntityState.Modified) {
                 entry.Entity.UpdatedAtUtc = now;
             }
         }
 
-        foreach (var entry in ChangeTracker.Entries<TenantEntity>())
-        {
+        foreach (var entry in ChangeTracker.Entries<TenantEntity>()) {
             EnforceTenantRules(entry);
         }
     }
@@ -141,18 +128,14 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
     /// is trusted to set OrganizationId explicitly. Only the registration flow does this;
     /// every other endpoint requires authentication.
     /// </summary>
-    private void EnforceTenantRules(EntityEntry<TenantEntity> entry)
-    {
+    private void EnforceTenantRules(EntityEntry<TenantEntity> entry) {
         var tenantId = _tenantContext.OrganizationId;
         var isSystemAdministrator = _tenantContext.IsSystemAdministrator;
         var entityName = entry.Metadata.ClrType.Name;
 
-        if (entry.State == EntityState.Added)
-        {
-            if (entry.Entity.OrganizationId == Guid.Empty)
-            {
-                if (tenantId is null)
-                {
+        if (entry.State == EntityState.Added) {
+            if (entry.Entity.OrganizationId == Guid.Empty) {
+                if (tenantId is null) {
                     throw new InvalidOperationException(
                         $"Cannot save {entityName}: no organization is set on the record or on the current user.");
                 }
@@ -161,8 +144,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
             }
             else if (tenantId is not null
                 && !isSystemAdministrator
-                && entry.Entity.OrganizationId != tenantId.Value)
-            {
+                && entry.Entity.OrganizationId != tenantId.Value) {
                 throw new InvalidOperationException(
                     $"Cross-tenant write blocked for {entityName}.");
             }
@@ -170,21 +152,18 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
             return;
         }
 
-        if (entry.State == EntityState.Modified || entry.State == EntityState.Deleted)
-        {
+        if (entry.State == EntityState.Modified || entry.State == EntityState.Deleted) {
             var originalOrganizationId = entry.OriginalValues.GetValue<Guid>(
                 nameof(TenantEntity.OrganizationId));
 
-            if (entry.Entity.OrganizationId != originalOrganizationId)
-            {
+            if (entry.Entity.OrganizationId != originalOrganizationId) {
                 throw new InvalidOperationException(
                     $"OrganizationId of {entityName} cannot be changed.");
             }
 
             if (tenantId is not null
                 && !isSystemAdministrator
-                && originalOrganizationId != tenantId.Value)
-            {
+                && originalOrganizationId != tenantId.Value) {
                 throw new InvalidOperationException(
                     $"Cross-tenant write blocked for {entityName}.");
             }

@@ -1,7 +1,6 @@
 namespace PickleballSystem.Domain.Enums;
 
-public enum CourtType
-{
+public enum CourtType {
     Standard,
     Tournament,
     Training

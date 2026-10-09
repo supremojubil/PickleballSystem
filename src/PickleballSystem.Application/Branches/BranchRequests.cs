@@ -2,8 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PickleballSystem.Application.Branches;
 
-public class CreateBranchRequest
-{
+public class CreateBranchRequest {
     [Required]
     [StringLength(150, MinimumLength = 2)]
     public string Name { get; set; } = string.Empty;
@@ -26,8 +25,7 @@ public class CreateBranchRequest
     public string? TimeZoneId { get; set; }
 }
 
-public class UpdateBranchRequest
-{
+public class UpdateBranchRequest {
     [Required]
     [StringLength(150, MinimumLength = 2)]
     public string Name { get; set; } = string.Empty;

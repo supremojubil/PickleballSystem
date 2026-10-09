@@ -7,8 +7,7 @@ namespace PickleballSystem.Domain.Entities;
 /// Hours are local time in the branch's time zone. A day must open and close on the
 /// same calendar day (open &lt; close); overnight hours are not supported yet.
 /// </summary>
-public class BranchOperatingHours : TenantEntity
-{
+public class BranchOperatingHours : TenantEntity {
     public Guid BranchId { get; set; }
 
     public Branch Branch { get; set; } = null!;

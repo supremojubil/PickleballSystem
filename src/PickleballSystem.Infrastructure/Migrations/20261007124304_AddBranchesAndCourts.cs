@@ -3,18 +3,14 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace PickleballSystem.Infrastructure.Migrations
-{
+namespace PickleballSystem.Infrastructure.Migrations {
     /// <inheritdoc />
-    public partial class AddBranchesAndCourts : Migration
-    {
+    public partial class AddBranchesAndCourts : Migration {
         /// <inheritdoc />
-        protected override void Up(MigrationBuilder migrationBuilder)
-        {
+        protected override void Up(MigrationBuilder migrationBuilder) {
             migrationBuilder.CreateTable(
                 name: "BranchOperatingHours",
-                columns: table => new
-                {
+                columns: table => new {
                     Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     BranchId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     DayOfWeek = table.Column<string>(type: "varchar(10)", maxLength: 10, nullable: false)
@@ -26,8 +22,7 @@ namespace PickleballSystem.Infrastructure.Migrations
                     UpdatedAtUtc = table.Column<DateTime>(type: "datetime(6)", nullable: true),
                     OrganizationId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
                 },
-                constraints: table =>
-                {
+                constraints: table => {
                     table.PrimaryKey("PK_BranchOperatingHours", x => x.Id);
                     table.ForeignKey(
                         name: "FK_BranchOperatingHours_Branches_BranchId",
@@ -46,8 +41,7 @@ namespace PickleballSystem.Infrastructure.Migrations
 
             migrationBuilder.CreateTable(
                 name: "Courts",
-                columns: table => new
-                {
+                columns: table => new {
                     Id = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     BranchId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
                     Name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
@@ -64,8 +58,7 @@ namespace PickleballSystem.Infrastructure.Migrations
                     UpdatedAtUtc = table.Column<DateTime>(type: "datetime(6)", nullable: true),
                     OrganizationId = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci")
                 },
-                constraints: table =>
-                {
+                constraints: table => {
                     table.PrimaryKey("PK_Courts", x => x.Id);
                     table.ForeignKey(
                         name: "FK_Courts_Branches_BranchId",
@@ -106,8 +99,7 @@ namespace PickleballSystem.Infrastructure.Migrations
         }
 
         /// <inheritdoc />
-        protected override void Down(MigrationBuilder migrationBuilder)
-        {
+        protected override void Down(MigrationBuilder migrationBuilder) {
             migrationBuilder.DropTable(
                 name: "BranchOperatingHours");
 

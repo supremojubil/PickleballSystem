@@ -12,32 +12,23 @@ namespace PickleballSystem.Infrastructure.Services;
 /// Every query here is automatically limited to the caller's organization by the
 /// DbContext query filter, so a branch of another organization simply "does not exist".
 /// </summary>
-public class BranchService : IBranchService
-{
+public class BranchService : IBranchService {
     private const string DefaultTimeZoneId = "Asia/Manila";
 
     private readonly AppDbContext _dbContext;
     private readonly ITenantContext _tenantContext;
     private readonly ILogger<BranchService> _logger;
 
-    public BranchService(
-        AppDbContext dbContext,
-        ITenantContext tenantContext,
-        ILogger<BranchService> logger)
-    {
+    public BranchService(AppDbContext dbContext, ITenantContext tenantContext, ILogger<BranchService> logger) {
         _dbContext = dbContext;
         _tenantContext = tenantContext;
         _logger = logger;
     }
 
-    public async Task<IReadOnlyList<BranchDto>> GetBranchesAsync(
-        bool includeInactive,
-        CancellationToken cancellationToken)
-    {
+    public async Task<IReadOnlyList<BranchDto>> GetBranchesAsync(bool includeInactive, CancellationToken cancellationToken) {
         var query = _dbContext.Branches.AsNoTracking();
 
-        if (!includeInactive)
-        {
+        if (!includeInactive) {
             query = query.Where(branch => branch.IsActive);
         }
 
@@ -48,39 +39,27 @@ public class BranchService : IBranchService
         return branches.Select(ToDto).ToList();
     }
 
-    public async Task<Result<BranchDto>> GetBranchAsync(
-        Guid branchId,
-        CancellationToken cancellationToken)
-    {
-        var branch = await _dbContext.Branches
-            .AsNoTracking()
-            .FirstOrDefaultAsync(item => item.Id == branchId, cancellationToken);
+    public async Task<Result<BranchDto>> GetBranchAsync(Guid branchId, CancellationToken cancellationToken) {
+        var branch = await _dbContext.Branches.AsNoTracking().FirstOrDefaultAsync(item => item.Id == branchId, cancellationToken);
 
-        if (branch is null)
-        {
+        if (branch is null) {
             return Result<BranchDto>.NotFound("Branch not found.");
         }
 
         return Result<BranchDto>.Ok(ToDto(branch));
     }
 
-    public async Task<Result<BranchDto>> CreateBranchAsync(
-        CreateBranchRequest request,
-        CancellationToken cancellationToken)
-    {
+    public async Task<Result<BranchDto>> CreateBranchAsync(CreateBranchRequest request, CancellationToken cancellationToken) {
         var organizationId = _tenantContext.OrganizationId;
-        if (organizationId is null)
-        {
-            return Result<BranchDto>.Invalid(
-                "Branches can only be created by a user that belongs to an organization.");
+        if (organizationId is null) {
+            return Result<BranchDto>.Invalid("Branches can only be created by a user that belongs to an organization.");
         }
 
         var timeZoneId = string.IsNullOrWhiteSpace(request.TimeZoneId)
             ? DefaultTimeZoneId
             : request.TimeZoneId.Trim();
 
-        if (!IsValidTimeZone(timeZoneId))
-        {
+        if (!IsValidTimeZone(timeZoneId)) {
             return Result<BranchDto>.Invalid($"Unknown time zone '{timeZoneId}'.");
         }
 
@@ -89,13 +68,11 @@ public class BranchService : IBranchService
         var codeExists = await _dbContext.Branches
             .AnyAsync(branch => branch.Code == code, cancellationToken);
 
-        if (codeExists)
-        {
+        if (codeExists) {
             return Result<BranchDto>.Conflict($"A branch with code '{code}' already exists.");
         }
 
-        var newBranch = new Branch
-        {
+        var newBranch = new Branch {
             OrganizationId = organizationId.Value,
             Name = request.Name.Trim(),
             Code = code,
@@ -107,12 +84,10 @@ public class BranchService : IBranchService
 
         _dbContext.Branches.Add(newBranch);
 
-        try
-        {
+        try {
             await _dbContext.SaveChangesAsync(cancellationToken);
         }
-        catch (DbUpdateException exception)
-        {
+        catch (DbUpdateException exception) {
             // Two requests creating the same code at the same moment: the unique index wins.
             _logger.LogWarning(exception, "Could not save branch {Code}.", code);
             return Result<BranchDto>.Conflict($"A branch with code '{code}' already exists.");
@@ -121,32 +96,23 @@ public class BranchService : IBranchService
         return Result<BranchDto>.Ok(ToDto(newBranch));
     }
 
-    public async Task<Result<BranchDto>> UpdateBranchAsync(
-        Guid branchId,
-        UpdateBranchRequest request,
-        CancellationToken cancellationToken)
-    {
-        var branch = await _dbContext.Branches
-            .FirstOrDefaultAsync(item => item.Id == branchId, cancellationToken);
+    public async Task<Result<BranchDto>> UpdateBranchAsync(Guid branchId, UpdateBranchRequest request, CancellationToken cancellationToken) {
+        var branch = await _dbContext.Branches.FirstOrDefaultAsync(item => item.Id == branchId, cancellationToken);
 
-        if (branch is null)
-        {
+        if (branch is null) {
             return Result<BranchDto>.NotFound("Branch not found.");
         }
 
         var timeZoneId = request.TimeZoneId.Trim();
-        if (!IsValidTimeZone(timeZoneId))
-        {
+        if (!IsValidTimeZone(timeZoneId)) {
             return Result<BranchDto>.Invalid($"Unknown time zone '{timeZoneId}'.");
         }
 
         var code = request.Code.Trim().ToUpperInvariant();
 
-        var codeExists = await _dbContext.Branches
-            .AnyAsync(item => item.Code == code && item.Id != branchId, cancellationToken);
+        var codeExists = await _dbContext.Branches.AnyAsync(item => item.Code == code && item.Id != branchId, cancellationToken);
 
-        if (codeExists)
-        {
+        if (codeExists) {
             return Result<BranchDto>.Conflict($"A branch with code '{code}' already exists.");
         }
 
@@ -157,12 +123,10 @@ public class BranchService : IBranchService
         branch.TimeZoneId = timeZoneId;
         branch.IsActive = request.IsActive;
 
-        try
-        {
+        try {
             await _dbContext.SaveChangesAsync(cancellationToken);
         }
-        catch (DbUpdateException exception)
-        {
+        catch (DbUpdateException exception) {
             _logger.LogWarning(exception, "Could not update branch {BranchId}.", branchId);
             return Result<BranchDto>.Conflict($"A branch with code '{code}' already exists.");
         }
@@ -170,15 +134,10 @@ public class BranchService : IBranchService
         return Result<BranchDto>.Ok(ToDto(branch));
     }
 
-    public async Task<Result<List<OperatingHoursDto>>> GetOperatingHoursAsync(
-        Guid branchId,
-        CancellationToken cancellationToken)
-    {
-        var branchExists = await _dbContext.Branches
-            .AnyAsync(branch => branch.Id == branchId, cancellationToken);
+    public async Task<Result<List<OperatingHoursDto>>> GetOperatingHoursAsync(Guid branchId, CancellationToken cancellationToken) {
+        var branchExists = await _dbContext.Branches.AnyAsync(branch => branch.Id == branchId, cancellationToken);
 
-        if (!branchExists)
-        {
+        if (!branchExists) {
             return Result<List<OperatingHoursDto>>.NotFound("Branch not found.");
         }
 
@@ -190,22 +149,15 @@ public class BranchService : IBranchService
         return Result<List<OperatingHoursDto>>.Ok(ToOrderedDtos(rows));
     }
 
-    public async Task<Result<List<OperatingHoursDto>>> UpdateOperatingHoursAsync(
-        Guid branchId,
-        UpdateOperatingHoursRequest request,
-        CancellationToken cancellationToken)
-    {
-        var branch = await _dbContext.Branches
-            .FirstOrDefaultAsync(item => item.Id == branchId, cancellationToken);
+    public async Task<Result<List<OperatingHoursDto>>> UpdateOperatingHoursAsync(Guid branchId, UpdateOperatingHoursRequest request, CancellationToken cancellationToken) {
+        var branch = await _dbContext.Branches.FirstOrDefaultAsync(item => item.Id == branchId, cancellationToken);
 
-        if (branch is null)
-        {
+        if (branch is null) {
             return Result<List<OperatingHoursDto>>.NotFound("Branch not found.");
         }
 
         var errors = ValidateOperatingHours(request.Days);
-        if (errors.Count > 0)
-        {
+        if (errors.Count > 0) {
             return Result<List<OperatingHoursDto>>.Invalid(errors.ToArray());
         }
 
@@ -213,14 +165,11 @@ public class BranchService : IBranchService
             .Where(hours => hours.BranchId == branchId)
             .ToListAsync(cancellationToken);
 
-        foreach (var day in request.Days)
-        {
+        foreach (var day in request.Days) {
             var row = existingRows.FirstOrDefault(item => item.DayOfWeek == day.DayOfWeek);
 
-            if (row is null)
-            {
-                row = new BranchOperatingHours
-                {
+            if (row is null) {
+                row = new BranchOperatingHours {
                     OrganizationId = branch.OrganizationId,
                     BranchId = branch.Id,
                     DayOfWeek = day.DayOfWeek
@@ -240,29 +189,23 @@ public class BranchService : IBranchService
         return Result<List<OperatingHoursDto>>.Ok(ToOrderedDtos(existingRows));
     }
 
-    private static List<string> ValidateOperatingHours(List<OperatingHoursDto> days)
-    {
+    private static List<string> ValidateOperatingHours(List<OperatingHoursDto> days) {
         var errors = new List<string>();
 
         var distinctDays = days.Select(day => day.DayOfWeek).Distinct().Count();
-        if (days.Count != 7 || distinctDays != 7)
-        {
+        if (days.Count != 7 || distinctDays != 7) {
             errors.Add("Provide exactly one entry for each of the 7 days of the week.");
         }
 
-        foreach (var day in days)
-        {
-            if (day.IsClosed)
-            {
+        foreach (var day in days) {
+            if (day.IsClosed) {
                 continue;
             }
 
-            if (day.OpenTime is null || day.CloseTime is null)
-            {
+            if (day.OpenTime is null || day.CloseTime is null) {
                 errors.Add($"{day.DayOfWeek}: open and close times are required unless the day is closed.");
             }
-            else if (day.OpenTime.Value >= day.CloseTime.Value)
-            {
+            else if (day.OpenTime.Value >= day.CloseTime.Value) {
                 // Overnight hours are not supported yet. For a branch that closes at
                 // midnight, use 23:59:00 as the close time.
                 errors.Add($"{day.DayOfWeek}: open time must be earlier than close time.");
@@ -272,13 +215,11 @@ public class BranchService : IBranchService
         return errors;
     }
 
-    private static List<OperatingHoursDto> ToOrderedDtos(IEnumerable<BranchOperatingHours> rows)
-    {
+    private static List<OperatingHoursDto> ToOrderedDtos(IEnumerable<BranchOperatingHours> rows) {
         // Monday first, Sunday last.
         return rows
             .OrderBy(row => ((int)row.DayOfWeek + 6) % 7)
-            .Select(row => new OperatingHoursDto
-            {
+            .Select(row => new OperatingHoursDto {
                 DayOfWeek = row.DayOfWeek,
                 IsClosed = row.IsClosed,
                 OpenTime = row.OpenTime,
@@ -287,10 +228,8 @@ public class BranchService : IBranchService
             .ToList();
     }
 
-    private static BranchDto ToDto(Branch branch)
-    {
-        return new BranchDto
-        {
+    private static BranchDto ToDto(Branch branch) {
+        return new BranchDto {
             Id = branch.Id,
             Name = branch.Name,
             Code = branch.Code,
@@ -301,24 +240,19 @@ public class BranchService : IBranchService
         };
     }
 
-    private static string? Clean(string? value)
-    {
+    private static string? Clean(string? value) {
         return string.IsNullOrWhiteSpace(value) ? null : value.Trim();
     }
 
-    private static bool IsValidTimeZone(string timeZoneId)
-    {
-        try
-        {
+    private static bool IsValidTimeZone(string timeZoneId) {
+        try {
             TimeZoneInfo.FindSystemTimeZoneById(timeZoneId);
             return true;
         }
-        catch (TimeZoneNotFoundException)
-        {
+        catch (TimeZoneNotFoundException) {
             return false;
         }
-        catch (InvalidTimeZoneException)
-        {
+        catch (InvalidTimeZoneException) {
             return false;
         }
     }

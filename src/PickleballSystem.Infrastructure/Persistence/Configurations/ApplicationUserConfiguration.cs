@@ -5,10 +5,8 @@ using PickleballSystem.Infrastructure.Identity;
 
 namespace PickleballSystem.Infrastructure.Persistence.Configurations;
 
-public class ApplicationUserConfiguration : IEntityTypeConfiguration<ApplicationUser>
-{
-    public void Configure(EntityTypeBuilder<ApplicationUser> builder)
-    {
+public class ApplicationUserConfiguration : IEntityTypeConfiguration<ApplicationUser> {
+    public void Configure(EntityTypeBuilder<ApplicationUser> builder) {
         builder.Property(user => user.FullName).IsRequired().HasMaxLength(150);
 
         builder.HasOne<Organization>()

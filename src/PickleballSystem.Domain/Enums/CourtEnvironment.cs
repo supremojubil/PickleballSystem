@@ -1,7 +1,6 @@
 namespace PickleballSystem.Domain.Enums;
 
-public enum CourtEnvironment
-{
+public enum CourtEnvironment {
     Indoor,
     Outdoor
 }

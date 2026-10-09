@@ -8,12 +8,10 @@ namespace PickleballSystem.Api.Services;
 /// Reads the identity and tenant from the validated JWT of the current request.
 /// The organization is NEVER taken from headers, query strings or request bodies.
 /// </summary>
-public class CurrentUser : ICurrentUser, ITenantContext
-{
+public class CurrentUser : ICurrentUser, ITenantContext {
     private readonly IHttpContextAccessor _httpContextAccessor;
 
-    public CurrentUser(IHttpContextAccessor httpContextAccessor)
-    {
+    public CurrentUser(IHttpContextAccessor httpContextAccessor) {
         _httpContextAccessor = httpContextAccessor;
     }
 
@@ -29,8 +27,7 @@ public class CurrentUser : ICurrentUser, ITenantContext
 
     public bool IsSystemAdministrator => Principal?.IsInRole(Roles.SystemAdministrator) == true;
 
-    private static Guid? ParseGuid(string? value)
-    {
+    private static Guid? ParseGuid(string? value) {
         return Guid.TryParse(value, out var parsed) ? parsed : null;
     }
 }

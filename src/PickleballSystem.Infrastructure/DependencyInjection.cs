@@ -11,32 +11,23 @@ using PickleballSystem.Infrastructure.Services;
 
 namespace PickleballSystem.Infrastructure;
 
-public static class DependencyInjection
-{
+public static class DependencyInjection {
     /// <summary>
     /// Requires the host to register ITenantContext (the Api project does this).
     /// </summary>
-    public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration)
-    {
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration) {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
-        if (string.IsNullOrWhiteSpace(connectionString))
-        {
-            throw new InvalidOperationException(
-                "ConnectionStrings:DefaultConnection is not configured. Set it with user-secrets or an environment variable.");
+        if (string.IsNullOrWhiteSpace(connectionString)) {
+            throw new InvalidOperationException("ConnectionStrings:DefaultConnection is not configured. Set it with user-secrets or an environment variable.");
         }
 
         // A fixed server version avoids opening a database connection at startup
         // (which would also break EF design-time tooling when MySQL is offline).
-        var serverVersion = new MySqlServerVersion(
-            Version.Parse(configuration["Database:MySqlServerVersion"] ?? "8.0.36"));
-
+        var serverVersion = new MySqlServerVersion(Version.Parse(configuration["Database:MySqlServerVersion"] ?? "8.0.36"));
         services.AddDbContext<AppDbContext>(options => options.UseMySql(connectionString, serverVersion));
 
         services
-            .AddIdentityCore<ApplicationUser>(options =>
-            {
+            .AddIdentityCore<ApplicationUser>(options => {
                 options.User.RequireUniqueEmail = true;
 
                 options.Password.RequiredLength = 8;
@@ -57,11 +48,9 @@ public static class DependencyInjection
         services
             .AddOptions<JwtSettings>()
             .Bind(configuration.GetSection(JwtSettings.SectionName))
-            .Validate(
-                settings => !string.IsNullOrWhiteSpace(settings.SigningKey) && settings.SigningKey.Length >= 32,
+            .Validate(settings => !string.IsNullOrWhiteSpace(settings.SigningKey) && settings.SigningKey.Length >= 32,
                 "Jwt:SigningKey must be at least 32 characters long.")
-            .Validate(
-                settings => !string.IsNullOrWhiteSpace(settings.Issuer) && !string.IsNullOrWhiteSpace(settings.Audience),
+            .Validate(settings => !string.IsNullOrWhiteSpace(settings.Issuer) && !string.IsNullOrWhiteSpace(settings.Audience),
                 "Jwt:Issuer and Jwt:Audience are required.")
             .ValidateOnStart();
 

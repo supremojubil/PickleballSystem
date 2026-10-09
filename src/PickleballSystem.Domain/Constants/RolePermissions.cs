@@ -5,11 +5,9 @@ namespace PickleballSystem.Domain.Constants;
 /// (as role claims) by the initializer, so they can later be adjusted per deployment.
 /// The initializer only ADDS missing permissions, it never removes edited ones.
 /// </summary>
-public static class RolePermissions
-{
+public static class RolePermissions {
     public static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> ByRole =
-        new Dictionary<string, IReadOnlyList<string>>
-        {
+        new Dictionary<string, IReadOnlyList<string>> {
             [Roles.SystemAdministrator] = Permissions.All,
 
             [Roles.OrganizationOwner] = Permissions.All,

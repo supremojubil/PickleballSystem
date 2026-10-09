@@ -2,8 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PickleballSystem.Application.Auth;
 
-public class LoginRequest
-{
+public class LoginRequest {
     [Required]
     [EmailAddress]
     [StringLength(256)]

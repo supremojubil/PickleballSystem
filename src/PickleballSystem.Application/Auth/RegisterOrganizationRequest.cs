@@ -2,8 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PickleballSystem.Application.Auth;
 
-public class RegisterOrganizationRequest
-{
+public class RegisterOrganizationRequest {
     [Required]
     [StringLength(150, MinimumLength = 2)]
     public string OrganizationName { get; set; } = string.Empty;

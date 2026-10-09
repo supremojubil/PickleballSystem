@@ -1,10 +1,7 @@
 namespace PickleballSystem.Application.Abstractions;
 
-public interface ICurrentUser
-{
+public interface ICurrentUser {
     bool IsAuthenticated { get; }
-
     Guid? UserId { get; }
-
     string? Email { get; }
 }

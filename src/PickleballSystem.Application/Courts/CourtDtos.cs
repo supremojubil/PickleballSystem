@@ -2,8 +2,7 @@ using PickleballSystem.Domain.Enums;
 
 namespace PickleballSystem.Application.Courts;
 
-public class CourtDto
-{
+public class CourtDto {
     public Guid Id { get; set; }
 
     public Guid BranchId { get; set; }

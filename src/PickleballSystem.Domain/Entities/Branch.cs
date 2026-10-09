@@ -2,8 +2,7 @@ using PickleballSystem.Domain.Common;
 
 namespace PickleballSystem.Domain.Entities;
 
-public class Branch : TenantEntity
-{
+public class Branch : TenantEntity {
     public string Name { get; set; } = string.Empty;
 
     /// <summary>Short code, unique within the organization (for example MAIN).</summary>

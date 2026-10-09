@@ -7,8 +7,7 @@ namespace PickleballSystem.Domain.Common;
 /// The DbContext automatically filters reads and guards writes using OrganizationId.
 /// Any new tenant-owned entity MUST inherit from this class.
 /// </summary>
-public abstract class TenantEntity : BaseEntity
-{
+public abstract class TenantEntity : BaseEntity {
     public Guid OrganizationId { get; set; }
 
     public Organization Organization { get; set; } = null!;

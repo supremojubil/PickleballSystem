@@ -8,20 +8,14 @@ using PickleballSystem.Infrastructure.Identity;
 
 namespace PickleballSystem.Infrastructure.Authentication;
 
-public class JwtTokenService
-{
+public class JwtTokenService {
     private readonly JwtSettings _settings;
 
-    public JwtTokenService(IOptions<JwtSettings> options)
-    {
+    public JwtTokenService(IOptions<JwtSettings> options) {
         _settings = options.Value;
     }
 
-    public (string Token, DateTime ExpiresAtUtc) CreateAccessToken(
-        ApplicationUser user,
-        IReadOnlyCollection<string> roles,
-        IReadOnlyCollection<string> permissions)
-    {
+    public (string Token, DateTime ExpiresAtUtc) CreateAccessToken(ApplicationUser user, IReadOnlyCollection<string> roles, IReadOnlyCollection<string> permissions) {
         var claims = new List<Claim>
         {
             new Claim(AppClaimTypes.Subject, user.Id.ToString()),
@@ -30,18 +24,15 @@ public class JwtTokenService
             new Claim(AppClaimTypes.FullName, user.FullName)
         };
 
-        if (user.OrganizationId.HasValue)
-        {
+        if (user.OrganizationId.HasValue) {
             claims.Add(new Claim(AppClaimTypes.OrganizationId, user.OrganizationId.Value.ToString()));
         }
 
-        foreach (var role in roles)
-        {
+        foreach (var role in roles) {
             claims.Add(new Claim(AppClaimTypes.Role, role));
         }
 
-        foreach (var permission in permissions)
-        {
+        foreach (var permission in permissions) {
             claims.Add(new Claim(AppClaimTypes.Permission, permission));
         }
 

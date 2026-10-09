@@ -6,8 +6,7 @@ namespace PickleballSystem.Domain.Entities;
 /// A pickleball business (the tenant). Logo, tax information, business hours and
 /// receipt settings are added in the Organization Management step.
 /// </summary>
-public class Organization : BaseEntity
-{
+public class Organization : BaseEntity {
     public string Name { get; set; } = string.Empty;
 
     public string Slug { get; set; } = string.Empty;

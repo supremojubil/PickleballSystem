@@ -4,10 +4,8 @@ using PickleballSystem.Domain.Entities;
 
 namespace PickleballSystem.Infrastructure.Persistence.Configurations;
 
-public class BranchOperatingHoursConfiguration : IEntityTypeConfiguration<BranchOperatingHours>
-{
-    public void Configure(EntityTypeBuilder<BranchOperatingHours> builder)
-    {
+public class BranchOperatingHoursConfiguration : IEntityTypeConfiguration<BranchOperatingHours> {
+    public void Configure(EntityTypeBuilder<BranchOperatingHours> builder) {
         builder.ToTable("BranchOperatingHours");
 
         builder.HasKey(hours => hours.Id);

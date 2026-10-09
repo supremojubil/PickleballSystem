@@ -8,15 +8,17 @@ namespace PickleballSystem.Api.Controllers;
 /// Shared behavior for API controllers: maps a service Result to the right HTTP response.
 /// </summary>
 [ApiController]
-public abstract class ApiControllerBase : ControllerBase
-{
-    protected ActionResult<T> ToActionResult<T>(Result<T> result)
-    {
-        switch (result.Status)
-        {
-            case ResultStatus.Ok:
-                return Ok(result.Value);
+public abstract class ApiControllerBase : ControllerBase {
+    protected ActionResult<T> ToActionResult<T>(Result<T> result) {
+        if (result.Succeeded) {
+            return Ok(result.Value);
+        }
+        return ToErrorResponse(result);
+    }
 
+    /// <summary>Maps any failed Result to a problem response (404, 409, 401 or 400).</summary>
+    protected ActionResult ToErrorResponse<T>(Result<T> result) {
+        switch (result.Status) {
             case ResultStatus.NotFound:
                 return Problem(
                     statusCode: StatusCodes.Status404NotFound,
@@ -37,8 +39,7 @@ public abstract class ApiControllerBase : ControllerBase
 
             default:
                 var modelState = new ModelStateDictionary();
-                foreach (var error in result.Errors)
-                {
+                foreach (var error in result.Errors) {
                     modelState.AddModelError(string.Empty, error);
                 }
 

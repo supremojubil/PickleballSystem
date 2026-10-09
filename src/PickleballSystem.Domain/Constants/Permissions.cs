@@ -4,62 +4,52 @@ namespace PickleballSystem.Domain.Constants;
 /// Permission names in the form Module.Action. New modules add their own nested class
 /// and extend the All list.
 /// </summary>
-public static class Permissions
-{
-    public static class Organization
-    {
+public static class Permissions {
+    public static class Organization {
         public const string View = "Organization.View";
         public const string Edit = "Organization.Edit";
     }
 
-    public static class Branch
-    {
+    public static class Branch {
         public const string View = "Branch.View";
         public const string Create = "Branch.Create";
         public const string Edit = "Branch.Edit";
     }
 
-    public static class Court
-    {
+    public static class Court {
         public const string View = "Court.View";
         public const string Create = "Court.Create";
         public const string Edit = "Court.Edit";
     }
 
-    public static class CourtRate
-    {
+    public static class CourtRate {
         public const string View = "CourtRate.View";
         public const string Manage = "CourtRate.Manage";
     }
 
-    public static class Booking
-    {
+    public static class Booking {
         public const string View = "Booking.View";
         public const string Create = "Booking.Create";
         public const string Edit = "Booking.Edit";
         public const string Cancel = "Booking.Cancel";
     }
 
-    public static class Customer
-    {
+    public static class Customer {
         public const string View = "Customer.View";
         public const string Create = "Customer.Create";
         public const string Edit = "Customer.Edit";
     }
 
-    public static class Payment
-    {
+    public static class Payment {
         public const string View = "Payment.View";
         public const string Create = "Payment.Create";
     }
 
-    public static class Report
-    {
+    public static class Report {
         public const string View = "Report.View";
     }
 
-    public static class User
-    {
+    public static class User {
         public const string View = "User.View";
         public const string Manage = "User.Manage";
     }

@@ -4,10 +4,8 @@ using PickleballSystem.Domain.Entities;
 
 namespace PickleballSystem.Infrastructure.Persistence.Configurations;
 
-public class BranchConfiguration : IEntityTypeConfiguration<Branch>
-{
-    public void Configure(EntityTypeBuilder<Branch> builder)
-    {
+public class BranchConfiguration : IEntityTypeConfiguration<Branch> {
+    public void Configure(EntityTypeBuilder<Branch> builder) {
         builder.ToTable("Branches");
 
         builder.HasKey(branch => branch.Id);

@@ -1,7 +1,6 @@
 namespace PickleballSystem.Infrastructure.Authentication;
 
-public class JwtSettings
-{
+public class JwtSettings {
     public const string SectionName = "Jwt";
 
     public string Issuer { get; set; } = string.Empty;
