@@ -29,7 +29,10 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
     public DbSet<BranchOperatingHours> OperatingHours => Set<BranchOperatingHours>();
     public DbSet<CourtRate> CourtRates => Set<CourtRate>();
     public DbSet<Holiday> Holidays => Set<Holiday>();
-
+    public DbSet<Customer> Customers => Set<Customer>();
+    public DbSet<Booking> Bookings => Set<Booking>();
+    public DbSet<BookingPriceLine> BookingPriceLines => Set<BookingPriceLine>();
+    public DbSet<BookingSlot> BookingSlots => Set<BookingSlot>();
     // These two properties are read by the global query filters. EF evaluates them
     // per DbContext instance, so every request filters by its own organization.
     private Guid? CurrentOrganizationId => _tenantContext.OrganizationId;

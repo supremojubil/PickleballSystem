@@ -8,10 +8,13 @@ using PickleballSystem.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace PickleballSystem.Infrastructure.Migrations {
+namespace PickleballSystem.Infrastructure.Migrations
+{
     [DbContext(typeof(AppDbContext))]
-    partial class AppDbContextModelSnapshot : ModelSnapshot {
-        protected override void BuildModel(ModelBuilder modelBuilder) {
+    partial class AppDbContextModelSnapshot : ModelSnapshot
+    {
+        protected override void BuildModel(ModelBuilder modelBuilder)
+        {
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "8.0.11")
@@ -19,506 +22,1040 @@ namespace PickleballSystem.Infrastructure.Migrations {
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b => {
-                b.Property<int>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
 
-                MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                b.Property<string>("ClaimType")
-                    .HasColumnType("longtext");
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("longtext");
 
-                b.Property<string>("ClaimValue")
-                    .HasColumnType("longtext");
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("longtext");
 
-                b.Property<Guid>("RoleId")
-                    .HasColumnType("char(36)");
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("char(36)");
 
-                b.HasKey("Id");
+                    b.HasKey("Id");
 
-                b.HasIndex("RoleId");
+                    b.HasIndex("RoleId");
 
-                b.ToTable("RoleClaims", (string)null);
-            });
+                    b.ToTable("RoleClaims", (string)null);
+                });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b => {
-                b.Property<int>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
 
-                MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                b.Property<string>("ClaimType")
-                    .HasColumnType("longtext");
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("longtext");
 
-                b.Property<string>("ClaimValue")
-                    .HasColumnType("longtext");
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("longtext");
 
-                b.Property<Guid>("UserId")
-                    .HasColumnType("char(36)");
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("char(36)");
 
-                b.HasKey("Id");
+                    b.HasKey("Id");
 
-                b.HasIndex("UserId");
+                    b.HasIndex("UserId");
 
-                b.ToTable("UserClaims", (string)null);
-            });
+                    b.ToTable("UserClaims", (string)null);
+                });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b => {
-                b.Property<string>("LoginProvider")
-                    .HasColumnType("varchar(255)");
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("varchar(255)");
 
-                b.Property<string>("ProviderKey")
-                    .HasColumnType("varchar(255)");
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("varchar(255)");
 
-                b.Property<string>("ProviderDisplayName")
-                    .HasColumnType("longtext");
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("longtext");
 
-                b.Property<Guid>("UserId")
-                    .HasColumnType("char(36)");
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("char(36)");
 
-                b.HasKey("LoginProvider", "ProviderKey");
+                    b.HasKey("LoginProvider", "ProviderKey");
 
-                b.HasIndex("UserId");
+                    b.HasIndex("UserId");
 
-                b.ToTable("UserLogins", (string)null);
-            });
+                    b.ToTable("UserLogins", (string)null);
+                });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<System.Guid>", b => {
-                b.Property<Guid>("UserId")
-                    .HasColumnType("char(36)");
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<System.Guid>", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("char(36)");
 
-                b.Property<Guid>("RoleId")
-                    .HasColumnType("char(36)");
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("char(36)");
 
-                b.HasKey("UserId", "RoleId");
+                    b.HasKey("UserId", "RoleId");
 
-                b.HasIndex("RoleId");
+                    b.HasIndex("RoleId");
 
-                b.ToTable("UserRoles", (string)null);
-            });
+                    b.ToTable("UserRoles", (string)null);
+                });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b => {
-                b.Property<Guid>("UserId")
-                    .HasColumnType("char(36)");
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("char(36)");
 
-                b.Property<string>("LoginProvider")
-                    .HasColumnType("varchar(255)");
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("varchar(255)");
 
-                b.Property<string>("Name")
-                    .HasColumnType("varchar(255)");
+                    b.Property<string>("Name")
+                        .HasColumnType("varchar(255)");
 
-                b.Property<string>("Value")
-                    .HasColumnType("longtext");
+                    b.Property<string>("Value")
+                        .HasColumnType("longtext");
 
-                b.HasKey("UserId", "LoginProvider", "Name");
+                    b.HasKey("UserId", "LoginProvider", "Name");
 
-                b.ToTable("UserTokens", (string)null);
-            });
+                    b.ToTable("UserTokens", (string)null);
+                });
 
-            modelBuilder.Entity("PickleballSystem.Domain.Entities.Branch", b => {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("char(36)");
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Booking", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
 
-                b.Property<string>("Address")
-                    .HasMaxLength(500)
-                    .HasColumnType("varchar(500)");
+                    b.Property<string>("BookingCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
 
-                b.Property<string>("Code")
-                    .IsRequired()
-                    .HasMaxLength(20)
-                    .HasColumnType("varchar(20)");
+                    b.Property<int>("BookingNumber")
+                        .HasColumnType("int");
 
-                b.Property<string>("ContactPhone")
-                    .HasMaxLength(30)
-                    .HasColumnType("varchar(30)");
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("char(36)");
 
-                b.Property<DateTime>("CreatedAtUtc")
-                    .HasColumnType("datetime(6)");
+                    b.Property<string>("CancellationReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
 
-                b.Property<bool>("IsActive")
-                    .HasColumnType("tinyint(1)");
+                    b.Property<DateTime?>("CancelledAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasMaxLength(150)
-                    .HasColumnType("varchar(150)");
+                    b.Property<DateTime?>("CheckedInAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<Guid>("OrganizationId")
-                    .HasColumnType("char(36)");
+                    b.Property<DateTime?>("CheckedOutAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<string>("TimeZoneId")
-                    .IsRequired()
-                    .HasMaxLength(64)
-                    .HasColumnType("varchar(64)");
+                    b.Property<Guid>("CourtId")
+                        .HasColumnType("char(36)");
 
-                b.Property<DateTime?>("UpdatedAtUtc")
-                    .HasColumnType("datetime(6)");
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.HasKey("Id");
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("char(36)");
 
-                b.HasIndex("OrganizationId", "Code")
-                    .IsUnique();
+                    b.Property<string>("CurrencyCode")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("varchar(3)");
 
-                b.ToTable("Branches", (string)null);
-            });
+                    b.Property<Guid>("CustomerId")
+                        .HasColumnType("char(36)");
 
-            modelBuilder.Entity("PickleballSystem.Domain.Entities.BranchOperatingHours", b => {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("char(36)");
+                    b.Property<DateTime>("EndTimeUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<Guid>("BranchId")
-                    .HasColumnType("char(36)");
+                    b.Property<bool>("IsMemberRate")
+                        .HasColumnType("tinyint(1)");
 
-                b.Property<TimeOnly?>("CloseTime")
-                    .HasColumnType("time(6)");
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
 
-                b.Property<DateTime>("CreatedAtUtc")
-                    .HasColumnType("datetime(6)");
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("char(36)");
 
-                b.Property<string>("DayOfWeek")
-                    .IsRequired()
-                    .HasMaxLength(10)
-                    .HasColumnType("varchar(10)");
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
 
-                b.Property<bool>("IsClosed")
-                    .HasColumnType("tinyint(1)");
+                    b.Property<DateTime>("StartTimeUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<TimeOnly?>("OpenTime")
-                    .HasColumnType("time(6)");
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
 
-                b.Property<Guid>("OrganizationId")
-                    .HasColumnType("char(36)");
+                    b.Property<string>("TimeZoneId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
 
-                b.Property<DateTime?>("UpdatedAtUtc")
-                    .HasColumnType("datetime(6)");
+                    b.Property<decimal>("TotalAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
-                b.HasKey("Id");
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.HasIndex("OrganizationId");
+                    b.HasKey("Id");
 
-                b.HasIndex("BranchId", "DayOfWeek")
-                    .IsUnique();
+                    b.HasIndex("CustomerId");
 
-                b.ToTable("BranchOperatingHours", (string)null);
-            });
+                    b.HasIndex("BranchId", "StartTimeUtc");
 
-            modelBuilder.Entity("PickleballSystem.Domain.Entities.Court", b => {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("char(36)");
+                    b.HasIndex("CourtId", "StartTimeUtc");
 
-                b.Property<Guid>("BranchId")
-                    .HasColumnType("char(36)");
+                    b.HasIndex("OrganizationId", "BookingCode")
+                        .IsUnique();
 
-                b.Property<string>("CourtType")
-                    .IsRequired()
-                    .HasMaxLength(20)
-                    .HasColumnType("varchar(20)");
+                    b.HasIndex("OrganizationId", "BookingNumber")
+                        .IsUnique();
 
-                b.Property<DateTime>("CreatedAtUtc")
-                    .HasColumnType("datetime(6)");
+                    b.HasIndex("OrganizationId", "Status");
 
-                b.Property<string>("Environment")
-                    .IsRequired()
-                    .HasMaxLength(20)
-                    .HasColumnType("varchar(20)");
+                    b.ToTable("Bookings", (string)null);
+                });
 
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasMaxLength(100)
-                    .HasColumnType("varchar(100)");
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.BookingPriceLine", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
 
-                b.Property<string>("Notes")
-                    .HasMaxLength(500)
-                    .HasColumnType("varchar(500)");
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
-                b.Property<Guid>("OrganizationId")
-                    .HasColumnType("char(36)");
+                    b.Property<Guid>("BookingId")
+                        .HasColumnType("char(36)");
 
-                b.Property<string>("Status")
-                    .IsRequired()
-                    .HasMaxLength(20)
-                    .HasColumnType("varchar(20)");
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<DateTime?>("UpdatedAtUtc")
-                    .HasColumnType("datetime(6)");
+                    b.Property<DateTime>("EndTimeUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.HasKey("Id");
+                    b.Property<decimal>("HourlyRate")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
-                b.HasIndex("OrganizationId");
+                    b.Property<int>("Minutes")
+                        .HasColumnType("int");
 
-                b.HasIndex("BranchId", "Name")
-                    .IsUnique();
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("char(36)");
 
-                b.ToTable("Courts", (string)null);
-            });
+                    b.Property<Guid>("RateId")
+                        .HasColumnType("char(36)");
 
-            modelBuilder.Entity("PickleballSystem.Domain.Entities.Organization", b => {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("char(36)");
+                    b.Property<string>("RateName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
-                b.Property<string>("Address")
-                    .HasMaxLength(500)
-                    .HasColumnType("varchar(500)");
+                    b.Property<DateTime>("StartTimeUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<string>("ContactEmail")
-                    .HasMaxLength(256)
-                    .HasColumnType("varchar(256)");
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<string>("ContactPhone")
-                    .HasMaxLength(30)
-                    .HasColumnType("varchar(30)");
+                    b.HasKey("Id");
 
-                b.Property<DateTime>("CreatedAtUtc")
-                    .HasColumnType("datetime(6)");
+                    b.HasIndex("BookingId");
 
-                b.Property<string>("CurrencyCode")
-                    .IsRequired()
-                    .HasMaxLength(3)
-                    .HasColumnType("varchar(3)");
+                    b.HasIndex("OrganizationId");
 
-                b.Property<bool>("IsActive")
-                    .HasColumnType("tinyint(1)");
+                    b.ToTable("BookingPriceLines", (string)null);
+                });
 
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasMaxLength(150)
-                    .HasColumnType("varchar(150)");
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.BookingSlot", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
 
-                b.Property<string>("Slug")
-                    .IsRequired()
-                    .HasMaxLength(100)
-                    .HasColumnType("varchar(100)");
+                    b.Property<Guid>("BookingId")
+                        .HasColumnType("char(36)");
 
-                b.Property<string>("TimeZoneId")
-                    .IsRequired()
-                    .HasMaxLength(64)
-                    .HasColumnType("varchar(64)");
+                    b.Property<Guid>("CourtId")
+                        .HasColumnType("char(36)");
 
-                b.Property<DateTime?>("UpdatedAtUtc")
-                    .HasColumnType("datetime(6)");
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.HasKey("Id");
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("char(36)");
 
-                b.HasIndex("Slug")
-                    .IsUnique();
+                    b.Property<DateTime>("SlotStartUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.ToTable("Organizations", (string)null);
-            });
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-            modelBuilder.Entity("PickleballSystem.Infrastructure.Identity.ApplicationRole", b => {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("char(36)");
+                    b.HasKey("Id");
 
-                b.Property<string>("ConcurrencyStamp")
-                    .IsConcurrencyToken()
-                    .HasColumnType("longtext");
+                    b.HasIndex("BookingId");
 
-                b.Property<string>("Name")
-                    .HasMaxLength(256)
-                    .HasColumnType("varchar(256)");
+                    b.HasIndex("OrganizationId");
 
-                b.Property<string>("NormalizedName")
-                    .HasMaxLength(256)
-                    .HasColumnType("varchar(256)");
+                    b.HasIndex("CourtId", "SlotStartUtc")
+                        .IsUnique();
 
-                b.HasKey("Id");
+                    b.ToTable("BookingSlots", (string)null);
+                });
 
-                b.HasIndex("NormalizedName")
-                    .IsUnique()
-                    .HasDatabaseName("RoleNameIndex");
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Branch", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
 
-                b.ToTable("Roles", (string)null);
-            });
+                    b.Property<string>("Address")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
 
-            modelBuilder.Entity("PickleballSystem.Infrastructure.Identity.ApplicationUser", b => {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("char(36)");
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
 
-                b.Property<int>("AccessFailedCount")
-                    .HasColumnType("int");
+                    b.Property<string>("ContactPhone")
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
 
-                b.Property<string>("ConcurrencyStamp")
-                    .IsConcurrencyToken()
-                    .HasColumnType("longtext");
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<DateTime>("CreatedAtUtc")
-                    .HasColumnType("datetime(6)");
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
 
-                b.Property<string>("Email")
-                    .HasMaxLength(256)
-                    .HasColumnType("varchar(256)");
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
 
-                b.Property<bool>("EmailConfirmed")
-                    .HasColumnType("tinyint(1)");
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("char(36)");
 
-                b.Property<string>("FullName")
-                    .IsRequired()
-                    .HasMaxLength(150)
-                    .HasColumnType("varchar(150)");
+                    b.Property<string>("TimeZoneId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
 
-                b.Property<bool>("IsActive")
-                    .HasColumnType("tinyint(1)");
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<bool>("LockoutEnabled")
-                    .HasColumnType("tinyint(1)");
+                    b.HasKey("Id");
 
-                b.Property<DateTimeOffset?>("LockoutEnd")
-                    .HasColumnType("datetime(6)");
+                    b.HasIndex("OrganizationId", "Code")
+                        .IsUnique();
 
-                b.Property<string>("NormalizedEmail")
-                    .HasMaxLength(256)
-                    .HasColumnType("varchar(256)");
+                    b.ToTable("Branches", (string)null);
+                });
 
-                b.Property<string>("NormalizedUserName")
-                    .HasMaxLength(256)
-                    .HasColumnType("varchar(256)");
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.BranchOperatingHours", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
 
-                b.Property<Guid?>("OrganizationId")
-                    .HasColumnType("char(36)");
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("char(36)");
 
-                b.Property<string>("PasswordHash")
-                    .HasColumnType("longtext");
+                    b.Property<TimeOnly?>("CloseTime")
+                        .HasColumnType("time(6)");
 
-                b.Property<string>("PhoneNumber")
-                    .HasColumnType("longtext");
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Property<bool>("PhoneNumberConfirmed")
-                    .HasColumnType("tinyint(1)");
+                    b.Property<string>("DayOfWeek")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
 
-                b.Property<string>("SecurityStamp")
-                    .HasColumnType("longtext");
+                    b.Property<bool>("IsClosed")
+                        .HasColumnType("tinyint(1)");
 
-                b.Property<bool>("TwoFactorEnabled")
-                    .HasColumnType("tinyint(1)");
+                    b.Property<TimeOnly?>("OpenTime")
+                        .HasColumnType("time(6)");
 
-                b.Property<string>("UserName")
-                    .HasMaxLength(256)
-                    .HasColumnType("varchar(256)");
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("char(36)");
 
-                b.HasKey("Id");
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.HasIndex("NormalizedEmail")
-                    .HasDatabaseName("EmailIndex");
+                    b.HasKey("Id");
 
-                b.HasIndex("NormalizedUserName")
-                    .IsUnique()
-                    .HasDatabaseName("UserNameIndex");
+                    b.HasIndex("OrganizationId");
 
-                b.HasIndex("OrganizationId");
+                    b.HasIndex("BranchId", "DayOfWeek")
+                        .IsUnique();
 
-                b.ToTable("Users", (string)null);
-            });
+                    b.ToTable("BranchOperatingHours", (string)null);
+                });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b => {
-                b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationRole", null)
-                    .WithMany()
-                    .HasForeignKey("RoleId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Court", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b => {
-                b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationUser", null)
-                    .WithMany()
-                    .HasForeignKey("UserId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("char(36)");
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b => {
-                b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationUser", null)
-                    .WithMany()
-                    .HasForeignKey("UserId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
+                    b.Property<string>("CourtType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<System.Guid>", b => {
-                b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationRole", null)
-                    .WithMany()
-                    .HasForeignKey("RoleId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationUser", null)
-                    .WithMany()
-                    .HasForeignKey("UserId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
+                    b.Property<string>("Environment")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b => {
-                b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationUser", null)
-                    .WithMany()
-                    .HasForeignKey("UserId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
-            modelBuilder.Entity("PickleballSystem.Domain.Entities.Branch", b => {
-                b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
-                    .WithMany("Branches")
-                    .HasForeignKey("OrganizationId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
 
-                b.Navigation("Organization");
-            });
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("char(36)");
 
-            modelBuilder.Entity("PickleballSystem.Domain.Entities.BranchOperatingHours", b => {
-                b.HasOne("PickleballSystem.Domain.Entities.Branch", "Branch")
-                    .WithMany()
-                    .HasForeignKey("BranchId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
 
-                b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
-                    .WithMany()
-                    .HasForeignKey("OrganizationId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
 
-                b.Navigation("Branch");
+                    b.HasKey("Id");
 
-                b.Navigation("Organization");
-            });
+                    b.HasIndex("OrganizationId");
 
-            modelBuilder.Entity("PickleballSystem.Domain.Entities.Court", b => {
-                b.HasOne("PickleballSystem.Domain.Entities.Branch", "Branch")
-                    .WithMany()
-                    .HasForeignKey("BranchId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
+                    b.HasIndex("BranchId", "Name")
+                        .IsUnique();
 
-                b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
-                    .WithMany()
-                    .HasForeignKey("OrganizationId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
+                    b.ToTable("Courts", (string)null);
+                });
 
-                b.Navigation("Branch");
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.CourtRate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
 
-                b.Navigation("Organization");
-            });
+                    b.Property<string>("Audience")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
 
-            modelBuilder.Entity("PickleballSystem.Infrastructure.Identity.ApplicationUser", b => {
-                b.HasOne("PickleballSystem.Domain.Entities.Organization", null)
-                    .WithMany()
-                    .HasForeignKey("OrganizationId")
-                    .OnDelete(DeleteBehavior.Restrict);
-            });
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("char(36)");
 
-            modelBuilder.Entity("PickleballSystem.Domain.Entities.Organization", b => {
-                b.Navigation("Branches");
-            });
+                    b.Property<Guid?>("CourtId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("DaysOfWeekMask")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly?>("EffectiveFrom")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("EffectiveTo")
+                        .HasColumnType("date");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time(6)");
+
+                    b.Property<decimal>("HourlyRate")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHolidayRate")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time(6)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourtId");
+
+                    b.HasIndex("OrganizationId");
+
+                    b.HasIndex("BranchId", "IsActive");
+
+                    b.ToTable("CourtRates", (string)null);
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Customer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("ContactNumber")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CustomerCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<int>("CustomerNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(75)
+                        .HasColumnType("varchar(75)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(75)
+                        .HasColumnType("varchar(75)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrganizationId", "ContactNumber");
+
+                    b.HasIndex("OrganizationId", "CustomerCode")
+                        .IsUnique();
+
+                    b.HasIndex("OrganizationId", "CustomerNumber")
+                        .IsUnique();
+
+                    b.HasIndex("OrganizationId", "Email")
+                        .IsUnique();
+
+                    b.HasIndex("OrganizationId", "LastName", "FirstName");
+
+                    b.ToTable("Customers", (string)null);
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Holiday", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid?>("BranchId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchId");
+
+                    b.HasIndex("OrganizationId", "Date");
+
+                    b.ToTable("Holidays", (string)null);
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Organization", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("ContactEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<string>("ContactPhone")
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CurrencyCode")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("varchar(3)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("TimeZoneId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
+                    b.ToTable("Organizations", (string)null);
+                });
+
+            modelBuilder.Entity("PickleballSystem.Infrastructure.Identity.ApplicationRole", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex");
+
+                    b.ToTable("Roles", (string)null);
+                });
+
+            modelBuilder.Entity("PickleballSystem.Infrastructure.Identity.ApplicationUser", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<Guid?>("OrganizationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex");
+
+                    b.HasIndex("OrganizationId");
+
+                    b.ToTable("Users", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
+                {
+                    b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
+                {
+                    b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
+                {
+                    b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<System.Guid>", b =>
+                {
+                    b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
+                {
+                    b.HasOne("PickleballSystem.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Booking", b =>
+                {
+                    b.HasOne("PickleballSystem.Domain.Entities.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Court", "Court")
+                        .WithMany()
+                        .HasForeignKey("CourtId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Branch");
+
+                    b.Navigation("Court");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.BookingPriceLine", b =>
+                {
+                    b.HasOne("PickleballSystem.Domain.Entities.Booking", "Booking")
+                        .WithMany("PriceLines")
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.BookingSlot", b =>
+                {
+                    b.HasOne("PickleballSystem.Domain.Entities.Booking", "Booking")
+                        .WithMany("Slots")
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Court", "Court")
+                        .WithMany()
+                        .HasForeignKey("CourtId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("Court");
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Branch", b =>
+                {
+                    b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
+                        .WithMany("Branches")
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.BranchOperatingHours", b =>
+                {
+                    b.HasOne("PickleballSystem.Domain.Entities.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Branch");
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Court", b =>
+                {
+                    b.HasOne("PickleballSystem.Domain.Entities.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Branch");
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.CourtRate", b =>
+                {
+                    b.HasOne("PickleballSystem.Domain.Entities.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Court", "Court")
+                        .WithMany()
+                        .HasForeignKey("CourtId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Branch");
+
+                    b.Navigation("Court");
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Customer", b =>
+                {
+                    b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Holiday", b =>
+                {
+                    b.HasOne("PickleballSystem.Domain.Entities.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("PickleballSystem.Domain.Entities.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Branch");
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("PickleballSystem.Infrastructure.Identity.ApplicationUser", b =>
+                {
+                    b.HasOne("PickleballSystem.Domain.Entities.Organization", null)
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Booking", b =>
+                {
+                    b.Navigation("PriceLines");
+
+                    b.Navigation("Slots");
+                });
+
+            modelBuilder.Entity("PickleballSystem.Domain.Entities.Organization", b =>
+                {
+                    b.Navigation("Branches");
+                });
 #pragma warning restore 612, 618
         }
     }

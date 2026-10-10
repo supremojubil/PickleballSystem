@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using PickleballSystem.Application.Abstractions;
 using PickleballSystem.Infrastructure.Authentication;
 using PickleballSystem.Infrastructure.Identity;
@@ -58,6 +59,13 @@ public static class DependencyInjection {
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IBranchService, BranchService>();
         services.AddScoped<ICourtService, CourtService>();
+        services.AddScoped<ICourtRateService, CourtRateService>();
+        services.AddScoped<IHolidayService, HolidayService>();
+        services.AddScoped<IPricingService, PricingService>();
+        services.AddScoped<ICustomerService, CustomerService>();
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddScoped<IBookingService, BookingService>();
+        services.AddScoped<IAvailabilityService, AvailabilityService>();
         services.AddHostedService<DatabaseInitializer>();
 
         return services;
