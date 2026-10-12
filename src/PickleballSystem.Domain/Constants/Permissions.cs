@@ -55,6 +55,10 @@ public static class Permissions {
         public const string Manage = "User.Manage";
     }
 
+    public static class AuditLog {
+        public const string View = "AuditLog.View";
+    }
+
     public static readonly IReadOnlyList<string> All = new[]
     {
         Organization.View,
@@ -79,6 +83,7 @@ public static class Permissions {
         Payment.Refund,
         Report.View,
         User.View,
-        User.Manage
+        User.Manage,
+        AuditLog.View
     };
 }

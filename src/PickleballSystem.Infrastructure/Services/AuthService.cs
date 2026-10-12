@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using PickleballSystem.Application.Abstractions;
+using PickleballSystem.Application.Audit;
 using PickleballSystem.Application.Auth;
 using PickleballSystem.Application.Common;
 using PickleballSystem.Domain.Constants;
@@ -25,23 +26,20 @@ public class AuthService : IAuthService {
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly JwtTokenService _jwtTokenService;
     private readonly ILogger<AuthService> _logger;
+    private readonly IAuditService _auditService;
 
-    public AuthService(
-        AppDbContext dbContext,
-        UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager,
-        JwtTokenService jwtTokenService,
-        ILogger<AuthService> logger) {
+    public AuthService(AppDbContext dbContext, UserManager<ApplicationUser> userManager,
+        SignInManager<ApplicationUser> signInManager, JwtTokenService jwtTokenService,
+        ILogger<AuthService> logger, IAuditService auditService) {
         _dbContext = dbContext;
         _userManager = userManager;
         _signInManager = signInManager;
         _jwtTokenService = jwtTokenService;
         _logger = logger;
+        _auditService = auditService;
     }
 
-    public async Task<Result<AuthResponse>> RegisterOrganizationAsync(
-        RegisterOrganizationRequest request,
-        CancellationToken cancellationToken) {
+    public async Task<Result<AuthResponse>> RegisterOrganizationAsync(RegisterOrganizationRequest request, CancellationToken cancellationToken) {
         var email = request.Email.Trim();
 
         var existingUser = await _userManager.FindByEmailAsync(email);
@@ -111,25 +109,24 @@ public class AuthService : IAuthService {
         return Result<AuthResponse>.Ok(response);
     }
 
-    public async Task<Result<AuthResponse>> LoginAsync(
-        LoginRequest request,
-        CancellationToken cancellationToken) {
-        var user = await _userManager.FindByEmailAsync(request.Email.Trim());
+    public async Task<Result<AuthResponse>> LoginAsync(LoginRequest request, CancellationToken cancellationToken) {
+        var email = request.Email.Trim();
+        var user = await _userManager.FindByEmailAsync(email);
+
         if (user is null || !user.IsActive) {
+            await LogLoginFailureAsync(user, email, user is null ? "UnknownEmail" : "AccountInactive", cancellationToken);
             return Result<AuthResponse>.Unauthorized(InvalidCredentialsMessage);
         }
 
-        var signInResult = await _signInManager.CheckPasswordSignInAsync(
-            user,
-            request.Password,
-            lockoutOnFailure: true);
+        var signInResult = await _signInManager.CheckPasswordSignInAsync(user, request.Password, lockoutOnFailure: true);
 
         if (signInResult.IsLockedOut) {
-            return Result<AuthResponse>.Unauthorized(
-                "This account is temporarily locked because of repeated failed sign-in attempts. Try again later.");
+            await LogLoginFailureAsync(user, email, "LockedOut", cancellationToken);
+            return Result<AuthResponse>.Unauthorized("This account is temporarily locked because of repeated failed sign-in attempts. Try again later.");
         }
 
         if (!signInResult.Succeeded) {
+            await LogLoginFailureAsync(user, email, "WrongPassword", cancellationToken);
             return Result<AuthResponse>.Unauthorized(InvalidCredentialsMessage);
         }
 
@@ -137,22 +134,46 @@ public class AuthService : IAuthService {
             // No tenant is known yet at login, so the tenant filter is bypassed on purpose.
             var organizationIsActive = await _dbContext.Organizations
                 .IgnoreQueryFilters()
-                .AnyAsync(
-                    organization => organization.Id == user.OrganizationId.Value && organization.IsActive,
-                    cancellationToken);
+                .AnyAsync(organization => organization.Id == user.OrganizationId.Value && organization.IsActive, cancellationToken);
 
             if (!organizationIsActive) {
+                await LogLoginFailureAsync(user, email, "OrganizationInactive", cancellationToken);
                 return Result<AuthResponse>.Unauthorized(InvalidCredentialsMessage);
             }
         }
 
         var response = await BuildAuthResponseAsync(user, cancellationToken);
+
+        await _auditService.LogEventAsync(
+            new AuditEvent {
+                Action = "Auth.LoginSucceeded",
+                EntityType = "User",
+                EntityId = user.Id.ToString(),
+                OrganizationId = user.OrganizationId,
+                UserId = user.Id,
+                UserEmail = user.Email
+            },
+            cancellationToken);
+
         return Result<AuthResponse>.Ok(response);
     }
 
-    private async Task<AuthResponse> BuildAuthResponseAsync(
-        ApplicationUser user,
-        CancellationToken cancellationToken) {
+    private Task LogLoginFailureAsync(ApplicationUser? user, string email, string reason, CancellationToken cancellationToken) {
+        // Only the email and the reason are recorded. The password is never logged.
+        return _auditService.LogEventAsync(
+            new AuditEvent {
+                Action = "Auth.LoginFailed",
+                EntityType = "User",
+                EntityId = user?.Id.ToString(),
+                OrganizationId = user?.OrganizationId,
+                UserId = user?.Id,
+                UserEmail = email,
+                Details = new { Email = email, Reason = reason }
+            },
+            cancellationToken);
+    }
+
+    private async Task<AuthResponse> BuildAuthResponseAsync(ApplicationUser user, CancellationToken cancellationToken) {
         var roles = (await _userManager.GetRolesAsync(user)).ToList();
 
         var permissions = await (
@@ -201,8 +222,7 @@ public class AuthService : IAuthService {
         var previousWasDash = false;
 
         foreach (var character in value.Trim().ToLowerInvariant()) {
-            var isAllowed = (character >= 'a' && character <= 'z')
-                || (character >= '0' && character <= '9');
+            var isAllowed = (character >= 'a' && character <= 'z') || (character >= '0' && character <= '9');
 
             if (isAllowed) {
                 builder.Append(character);

@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using PickleballSystem.Api.Authorization;
+using PickleballSystem.Api.Authentication;
 using PickleballSystem.Api.Services;
 using PickleballSystem.Application.Abstractions;
 using PickleballSystem.Domain.Constants;
@@ -37,6 +38,10 @@ builder.Services
         // Keep our own short claim names ("sub", "role", ...) instead of the legacy
         // long Microsoft claim URIs.
         bearerOptions.MapInboundClaims = false;
+
+        bearerOptions.Events = new JwtBearerEvents {
+            OnTokenValidated = TokenSecurityValidator.ValidateAsync
+        };
 
         bearerOptions.TokenValidationParameters = new TokenValidationParameters {
             ValidateIssuer = true,

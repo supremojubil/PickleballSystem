@@ -36,6 +36,8 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
     public DbSet<Payment> Payments => Set<Payment>();
     public DbSet<PaymentRefund> PaymentRefunds => Set<PaymentRefund>();
     public DbSet<BookingPaymentGuard> BookingPaymentGuards => Set<BookingPaymentGuard>();
+    public DbSet<StaffBranchAssignment> StaffBranchAssignments => Set<StaffBranchAssignment>();
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
     // These two properties are read by the global query filters. EF evaluates them
     // per DbContext instance, so every request filters by its own organization.
     private Guid? CurrentOrganizationId => _tenantContext.OrganizationId;

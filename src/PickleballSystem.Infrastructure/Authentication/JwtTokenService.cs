@@ -16,12 +16,12 @@ public class JwtTokenService {
     }
 
     public (string Token, DateTime ExpiresAtUtc) CreateAccessToken(ApplicationUser user, IReadOnlyCollection<string> roles, IReadOnlyCollection<string> permissions) {
-        var claims = new List<Claim>
-        {
+        var claims = new List<Claim> {
             new Claim(AppClaimTypes.Subject, user.Id.ToString()),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(AppClaimTypes.Email, user.Email ?? string.Empty),
-            new Claim(AppClaimTypes.FullName, user.FullName)
+            new Claim(AppClaimTypes.FullName, user.FullName),
+            new Claim(AppClaimTypes.SecurityStamp, user.SecurityStamp ?? string.Empty)
         };
 
         if (user.OrganizationId.HasValue) {

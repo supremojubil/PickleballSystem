@@ -31,6 +31,12 @@ public abstract class ApiControllerBase : ControllerBase {
                     title: "Conflict",
                     detail: result.Errors.FirstOrDefault());
 
+            case ResultStatus.Forbidden:
+                return Problem(
+                    statusCode: StatusCodes.Status403Forbidden,
+                    title: "Forbidden",
+                    detail: result.Errors.FirstOrDefault());
+
             case ResultStatus.Unauthorized:
                 return Problem(
                     statusCode: StatusCodes.Status401Unauthorized,

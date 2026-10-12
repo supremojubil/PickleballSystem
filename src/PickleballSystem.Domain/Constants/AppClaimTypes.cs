@@ -8,4 +8,5 @@ public static class AppClaimTypes {
     public const string OrganizationId = "org_id";
     public const string Role = "role";
     public const string Permission = "permission";
+    public const string SecurityStamp = "stamp";
 }

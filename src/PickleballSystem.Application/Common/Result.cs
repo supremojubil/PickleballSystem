@@ -6,6 +6,7 @@ public enum ResultStatus {
     Unauthorized,
     NotFound,
     Conflict,
+    Forbidden
 }
 
 /// <summary>Simple outcome type so services can report expected failures without exceptions.</summary>
@@ -35,10 +36,16 @@ public class Result<T> {
     public static Result<T> Unauthorized(string error) {
         return new Result<T>(ResultStatus.Unauthorized, default, new[] { error });
     }
+
     public static Result<T> NotFound(string error) {
         return new Result<T>(ResultStatus.NotFound, default, new[] { error });
     }
+
     public static Result<T> Conflict(string error) {
         return new Result<T>(ResultStatus.Conflict, default, new[] { error });
+    }
+
+    public static Result<T> Forbidden(string error) {
+        return new Result<T>(ResultStatus.Forbidden, default, new[] { error });
     }
 }

@@ -9,6 +9,7 @@ using PickleballSystem.Infrastructure.Identity;
 using PickleballSystem.Infrastructure.Initialization;
 using PickleballSystem.Infrastructure.Persistence;
 using PickleballSystem.Infrastructure.Services;
+using PickleballSystem.Infrastructure.Auditing;
 
 namespace PickleballSystem.Infrastructure;
 
@@ -25,8 +26,13 @@ public static class DependencyInjection {
         // A fixed server version avoids opening a database connection at startup
         // (which would also break EF design-time tooling when MySQL is offline).
         var serverVersion = new MySqlServerVersion(Version.Parse(configuration["Database:MySqlServerVersion"] ?? "8.0.36"));
-        services.AddDbContext<AppDbContext>(options => options.UseMySql(connectionString, serverVersion));
+        //services.AddDbContext<AppDbContext>(options => options.UseMySql(connectionString, serverVersion));
+        services.AddDbContext<AppDbContext>((serviceProvider, options) => {
+            options.UseMySql(connectionString, serverVersion);
+            options.AddInterceptors(serviceProvider.GetRequiredService<AuditSaveChangesInterceptor>());
+        });
 
+        services.AddScoped<AuditSaveChangesInterceptor>();
         services
             .AddIdentityCore<ApplicationUser>(options => {
                 options.User.RequireUniqueEmail = true;
@@ -67,6 +73,8 @@ public static class DependencyInjection {
         services.AddScoped<IBookingService, BookingService>();
         services.AddScoped<IAvailabilityService, AvailabilityService>();
         services.AddScoped<IPaymentService, PaymentService>();
+        services.AddScoped<IUserService, UserService>();
+        services.AddScoped<IAuditService, AuditService>();
         services.AddHostedService<DatabaseInitializer>();
 
         return services;
