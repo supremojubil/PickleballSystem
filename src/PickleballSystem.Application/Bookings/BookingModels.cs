@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using PickleballSystem.Application.Payments;
 using PickleballSystem.Domain.Enums;
 
 namespace PickleballSystem.Application.Bookings;
@@ -105,6 +106,16 @@ public class BookingSummaryDto {
     public decimal TotalAmount { get; set; }
 
     public bool IsMemberRate { get; set; }
+
+    /// <summary>Money received minus money refunded.</summary>
+    public decimal AmountPaid { get; set; }
+
+    public decimal BalanceDue { get; set; }
+
+    public BookingPaymentStatus PaymentStatus { get; set; }
+
+    /// <summary>Money to hand back: everything for a cancelled booking, or an overpayment.</summary>
+    public decimal RefundDueAmount { get; set; }
 }
 
 public class BookingPriceLineDto {

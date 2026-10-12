@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using PickleballSystem.Application.Abstractions;
 using PickleballSystem.Application.Bookings;
 using PickleballSystem.Application.Common;
+using PickleballSystem.Application.Payments;
 using PickleballSystem.Application.Pricing;
 using PickleballSystem.Domain.Common;
 using PickleballSystem.Domain.Entities;
@@ -97,6 +98,8 @@ public class BookingService : IBookingService {
             TotalCount = totalCount
         };
 
+        await ApplyPaymentSummariesAsync(page.Items, cancellationToken);
+
         return Result<PagedResult<BookingSummaryDto>>.Ok(page);
     }
 
@@ -112,7 +115,11 @@ public class BookingService : IBookingService {
         if (booking is null) {
             return Result<BookingDto>.NotFound("Booking not found.");
         }
-        return Result<BookingDto>.Ok(MapDetail(booking));
+
+        var detail = MapDetail(booking);
+        await ApplyPaymentSummariesAsync(new[] { detail }, cancellationToken);
+
+        return Result<BookingDto>.Ok(detail);
     }
 
     // ------------------------------------------------------------------ create
@@ -415,6 +422,30 @@ public class BookingService : IBookingService {
 
     // ------------------------------------------------------------------ helpers
 
+    /// <summary>Fills AmountPaid, BalanceDue, PaymentStatus and RefundDueAmount from the payments.</summary>
+    private async Task ApplyPaymentSummariesAsync(IReadOnlyCollection<BookingSummaryDto> bookings, CancellationToken cancellationToken) {
+        if (bookings.Count == 0) {
+            return;
+        }
+
+        var totals = await PaymentTotals.LoadAsync(_dbContext, bookings.Select(booking => booking.Id).ToList(), cancellationToken);
+
+        foreach (var booking in bookings) {
+            totals.TryGetValue(booking.Id, out var amounts);
+
+            var summary = BookingPaymentCalculator.Calculate(
+                booking.Status,
+                booking.TotalAmount,
+                amounts.GrossPaid,
+                amounts.Refunded);
+
+            booking.AmountPaid = summary.AmountPaid;
+            booking.BalanceDue = summary.BalanceDue;
+            booking.PaymentStatus = summary.PaymentStatus;
+            booking.RefundDueAmount = summary.RefundDueAmount;
+        }
+    }
+
     private DateTime Now() {
         return _timeProvider.GetUtcNow().UtcDateTime;
     }
@@ -574,7 +605,7 @@ public class BookingService : IBookingService {
     private static string FormatCode(int number) {
         return $"B-{number:D6}";
     }
-    
+
     private static string? Clean(string? value) {
         return string.IsNullOrWhiteSpace(value) ? null : value.Trim();
     }
@@ -616,7 +647,8 @@ public class BookingService : IBookingService {
         dto.CancellationReason = booking.CancellationReason;
         dto.CreatedAtUtc = booking.CreatedAtUtc;
 
-        dto.PriceLines = booking.PriceLines.OrderBy(line => line.StartTimeUtc)
+        dto.PriceLines = booking.PriceLines
+            .OrderBy(line => line.StartTimeUtc)
             .Select(line => new BookingPriceLineDto {
                 RateName = line.RateName,
                 HourlyRate = line.HourlyRate,

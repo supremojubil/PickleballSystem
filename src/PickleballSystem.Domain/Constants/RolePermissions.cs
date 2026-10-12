@@ -31,6 +31,7 @@ public static class RolePermissions {
                 Permissions.Customer.Edit,
                 Permissions.Payment.View,
                 Permissions.Payment.Create,
+                Permissions.Payment.Refund,
                 Permissions.Report.View,
                 Permissions.User.View
             },

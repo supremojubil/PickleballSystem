@@ -66,6 +66,7 @@ public static class DependencyInjection {
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IBookingService, BookingService>();
         services.AddScoped<IAvailabilityService, AvailabilityService>();
+        services.AddScoped<IPaymentService, PaymentService>();
         services.AddHostedService<DatabaseInitializer>();
 
         return services;

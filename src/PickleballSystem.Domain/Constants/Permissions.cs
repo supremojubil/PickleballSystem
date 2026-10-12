@@ -43,6 +43,7 @@ public static class Permissions {
     public static class Payment {
         public const string View = "Payment.View";
         public const string Create = "Payment.Create";
+        public const string Refund = "Payment.Refund";
     }
 
     public static class Report {
@@ -75,6 +76,7 @@ public static class Permissions {
         Customer.Edit,
         Payment.View,
         Payment.Create,
+        Payment.Refund,
         Report.View,
         User.View,
         User.Manage
