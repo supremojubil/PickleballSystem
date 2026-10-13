@@ -27,12 +27,13 @@ public static class DependencyInjection {
         // (which would also break EF design-time tooling when MySQL is offline).
         var serverVersion = new MySqlServerVersion(Version.Parse(configuration["Database:MySqlServerVersion"] ?? "8.0.36"));
         //services.AddDbContext<AppDbContext>(options => options.UseMySql(connectionString, serverVersion));
+
+        services.AddScoped<AuditSaveChangesInterceptor>();
         services.AddDbContext<AppDbContext>((serviceProvider, options) => {
             options.UseMySql(connectionString, serverVersion);
             options.AddInterceptors(serviceProvider.GetRequiredService<AuditSaveChangesInterceptor>());
         });
 
-        services.AddScoped<AuditSaveChangesInterceptor>();
         services
             .AddIdentityCore<ApplicationUser>(options => {
                 options.User.RequireUniqueEmail = true;
@@ -75,6 +76,8 @@ public static class DependencyInjection {
         services.AddScoped<IPaymentService, PaymentService>();
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<IAuditService, AuditService>();
+        services.AddScoped<IReportService, ReportService>();
+        services.AddScoped<IDashboardService, DashboardService>();
         services.AddHostedService<DatabaseInitializer>();
 
         return services;
